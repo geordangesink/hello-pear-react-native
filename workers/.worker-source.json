@@ -1,0 +1,19 @@
+{
+  "source": "geordangesink/hello-pear-worker",
+  "version": "0.1.0",
+  "commit": "581f4bda4e12061cb9da9a7781fdae71a626b572",
+  "dependencies": {
+    "dependencies": {
+      "b4a": "^1.8.1",
+      "bare-path": "^3.0.0",
+      "corestore": "^7.9.2",
+      "framed-stream": "^1.0.1",
+      "graceful-goodbye": "^1.3.3",
+      "hyperswarm": "^4.17.0",
+      "pear-runtime": "^1.2.0"
+    },
+    "devDependencies": {},
+    "optionalDependencies": {},
+    "peerDependencies": {}
+  }
+}
