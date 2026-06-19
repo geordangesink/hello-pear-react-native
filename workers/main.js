@@ -1,35 +1,59 @@
-/* global Bare */
-const RPC = require('bare-rpc')
-const { IPC } = Bare
-const PearRuntime = require('pear-mobile')
+// This file originates from https://github.com/geordangesink/hello-pear-worker
+
+const b4a = require('b4a')
+const PearRuntime = require('pear-runtime')
+const Hyperswarm = require('hyperswarm')
+const Corestore = require('corestore')
 const goodbye = require('graceful-goodbye')
-const { version, upgrade, name, productName } = require('../package.json')
+const FramedStream = require('framed-stream')
+const path = require('bare-path')
 
-const isDev = Bare.argv.pop()
-const updates = isDev?.toLowerCase() === 'false' ? true : false
-const appName = productName ?? name
+const pipe = new FramedStream(Bare.IPC)
+// testing
+// oki
+// final?
+// come on
+// teeeeeeeeeeest
+b4a.from('hello')
+const updaterConfig = {
+  dir: Bare.argv[2],
+  app: Bare.argv[3],
+  updates: Bare.argv[4] !== 'false',
+  version: Bare.argv[5],
+  upgrade: Bare.argv[6],
+  name: Bare.argv[7]
+}
 
-const rpc = new RPC(IPC, (req) => {
-  // use two way communication here
-})
-const req = rpc.request(1)
-req.send('Hello from Worklet!👋🍐')
+const store = new Corestore(path.join(updaterConfig.dir, 'pear-runtime/corestore'))
+const swarm = new Hyperswarm()
+const pear = new PearRuntime({ ...updaterConfig, swarm, store })
 
-const pear = new PearRuntime({ version, upgrade, name: appName, updates })
-pear.updater.on('error', (err) => console.error(err))
-pear.updater.on('updated', async () => {
-  await pear.updater.applyUpdate()
-  const req = rpc.request(0)
-  req.send('update')
-})
+pear.updater.on('error', console.error)
+if (updaterConfig.updates !== false) {
+  swarm.on('connection', (connection) => store.replicate(connection))
+  swarm.join(pear.updater.drive.core.discoveryKey, {
+    client: true,
+    server: false
+  })
+}
+
+console.log('Application storage:', pear.storage)
+
+pear.updater.on('updating', () => pipe.write('updating'))
+pear.updater.on('updated', () => pipe.write('updated'))
 
 goodbye(async () => {
+  await swarm.destroy()
   await pear.close()
+  await store.close()
 })
 
-main()
-async function main() {
-  await pear.ready()
-  const reqTwo = rpc.request(0)
-  reqTwo.send(pear.updater.version.toString())
-}
+pipe.on('data', async (data) => {
+  const message = data.toString()
+  if (message === 'pear:applyUpdate') {
+    await pear.updater.applyUpdate()
+    pipe.write('pear:updateApplied')
+  } else console.log(message)
+})
+
+pipe.write('Hello from worker')
