@@ -59,11 +59,12 @@ the rules for keeping them ordered are in [README](../README.md#version-manageme
   but a **stale** generated folder from an older plugin version keeps its old native boot
   code until it is regenerated. When update behavior looks wrong on device, confirm the
   native side is current before debugging JavaScript.
-- CI (`.github/workflows/ci.yaml`) runs `npm run lint` on Ubuntu and `npm test` on a
-  Bare base image — but both jobs install first, and `npm install` currently fails with
-  `ENOENT` on the missing `hello-pear-worker` tarball, so CI is red regardless of the
-  code. It does **not** build the app, run prebuild, or exercise the worker
-  bundle — `npm test` is `prettier . --check && lunte`, and there are no unit tests.
+- The manual `build.yaml` calls `hello-pear-ci-build` for the OTA archive at the
+  selected commit. Enable `native` to build unsigned iOS and Android releases.
+  Set `PEAR_REACT_NATIVE_UPGRADE_KEY` in the app repository to supply a default
+  public link. Deployment and store submission remain separate.
+- `ci.yaml` runs `npm run lint` and `npm test` on Ubuntu.
+  `npm test` is `prettier . --check && lunte`, and there are no unit tests.
   Prettier picks up `.gitignore` by default, which is why the 2 MB generated
   `src/worker.bundle.js` is not format-checked.
 - `.github/workflows/publish.yml` publishes to npm on any `v*` tag — the tag shape

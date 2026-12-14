@@ -393,17 +393,21 @@ As on desktop the rc line's `upgrade` points at the production multisig link, so
 
 ## Store Submissions <a name="store-submissions"></a>
 
-This template carries no store configuration beyond `app.json` (`ios.bundleIdentifier`, `android.package`, icons and splash); signing, provisioning profiles and store metadata are project-specific, and no EAS or CI release workflow is set up here. Build from the generated `ios/` and `android/` projects with the usual platform tooling.
+Configure `ios.bundleIdentifier`, `android.package`, icons and splash in `app.json`. Use the [CI builder](#ci) to generate unsigned device builds. Signing, provisioning profiles and store metadata are project-specific.
 
 Store review can take days, and a payload staged during that window must not require the unreleased native build — see [Native release](#native-release).
 
 ## CI <a name="ci"></a>
 
-`.github/workflows/ci.yaml` runs `npm run lint` on Ubuntu and `npm test` on a Bare base image for pushes to `main` and pull requests targeting `main`. It does not build the app, run prebuild, or exercise the worker bundle, and there are no unit tests.
+Open **Actions → Build → Run workflow** in this repository. [`hello-pear-ci-build`](https://github.com/geordangesink/hello-pear-ci-build) builds the selected commit. Download the artifacts from the same run.
+
+Set `upgrade-key` to the public link from `pear touch`. If left blank, the builder uses this repository’s `PEAR_REACT_NATIVE_UPGRADE_KEY` Actions variable, then the upgrade link in `package.json`.
+
+Each run uploads the OTA deployment archive in `mobile-stage` and the source commit, version and update link in `mobile-source-metadata`. Enable `native` to also build an unsigned iOS device archive and Android arm64 APK and AAB with the same link.
+
+This app's `.github/workflows/ci.yaml` runs lint and tests on pushes to `main` and pull requests targeting `main`.
 
 `.github/workflows/publish.yml` publishes to npm on any `v*` tag — the tag shape `npm version` creates. This package is `private: true`, so such a tag produces a failing release job rather than a publish.
-
-Signed native builds are not configured here; [hello-pear-electron: CI Configuration][electron-ci] covers the desktop equivalent.
 
 ## Scripts <a name="scripts"></a>
 
@@ -486,4 +490,3 @@ Apache-2.0
 [pear-release-line-builds]: https://docs.pears.com/how-to/operate-an-app/manual-deployment/deployment/#release-lines-and-multiple-stage-drives
 [pear-release-troubleshooting]: https://docs.pears.com/how-to/operate-an-app/manual-deployment/troubleshoot-desktop-releases/
 [pear-seeded-after-open]: https://docs.pears.com/how-to/operate-an-app/manual-deployment/troubleshoot-desktop-releases/#seeder-came-online-after-the-client
-[electron-ci]: https://github.com/holepunchto/hello-pear-electron#ci-configuration
