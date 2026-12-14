@@ -1,0 +1,24 @@
+name: Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      upgrade-key:
+        description: Public pear:// upgrade link to embed in the app
+        type: string
+      native:
+        description: Also build unsigned iOS and Android device releases
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: geordangesink/hello-pear-ci-build/.github/workflows/build-react-native.yml@main
+    with:
+      repository: ${{ github.repository }}
+      ref: ${{ github.sha }}
+      upgrade-key: ${{ inputs.upgrade-key }}
+      native: ${{ inputs.native }}
