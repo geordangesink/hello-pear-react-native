@@ -10,9 +10,29 @@ on:
         description: Also build unsigned iOS and Android device releases
         type: boolean
         default: false
+      build_ios:
+        description: Include iOS in native builds or submissions
+        type: boolean
+        default: true
+      build_android:
+        description: Include Android in native builds or submissions
+        type: boolean
+        default: true
+      sign:
+        description: Build and sign native apps for distribution
+        type: boolean
+        default: false
+      publish:
+        description: Submit signed builds to TestFlight and Google Play internal testing
+        type: boolean
+        default: false
+      build_run_id:
+        description: With publish, use signed artifacts from this prior run instead of rebuilding
+        type: string
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   build:
@@ -22,3 +42,8 @@ jobs:
       ref: ${{ github.sha }}
       upgrade-key: ${{ inputs.upgrade-key }}
       native: ${{ inputs.native }}
+      build_ios: ${{ inputs.build_ios }}
+      build_android: ${{ inputs.build_android }}
+      sign: ${{ inputs.sign }}
+      publish: ${{ inputs.publish }}
+      build_run_id: ${{ inputs.build_run_id }}

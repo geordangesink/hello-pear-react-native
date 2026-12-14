@@ -393,7 +393,9 @@ As on desktop the rc line's `upgrade` points at the production multisig link, so
 
 ## Store Submissions <a name="store-submissions"></a>
 
-Configure `ios.bundleIdentifier`, `android.package`, icons and splash in `app.json`. Use the [CI builder](#ci) to generate unsigned device builds. Signing, provisioning profiles and store metadata are project-specific.
+Register the app in App Store Connect or Play Console, replace the corresponding `expo.ios.bundleIdentifier` or `expo.android.package` in `app.json`, and set a numeric `major.minor.patch` version in `package.json`. Configure the [release environment and signing credentials](https://github.com/geordangesink/hello-pear-ci-build/blob/main/RELEASING.md) in this repository.
+
+In **Actions → Build → Run workflow**, select platforms with `build_ios` and `build_android`. Enable `sign` to download signed builds or `publish` to build, sign and submit to TestFlight and Google Play internal testing. To submit a previously signed build, enable `publish` and enter its numeric run ID in `build_run_id`. Store submissions are opt-in.
 
 Store review can take days, and a payload staged during that window must not require the unreleased native build — see [Native release](#native-release).
 
@@ -403,7 +405,7 @@ Open **Actions → Build → Run workflow** in this repository. [`hello-pear-ci-
 
 Set `upgrade-key` to the public link from `pear touch`. If left blank, the builder uses this repository’s `PEAR_REACT_NATIVE_UPGRADE_KEY` Actions variable, then the upgrade link in `package.json`.
 
-Each run uploads the OTA deployment archive in `mobile-stage` and the source commit, version and update link in `mobile-source-metadata`. Enable `native` to also build an unsigned iOS device archive and Android arm64 APK and AAB with the same link.
+Each fresh build uploads the OTA deployment archive in `mobile-stage` and the source commit, version and update link in `mobile-source-metadata`. Enable `native` to also build an unsigned iOS device archive and Android arm64 APK and AAB with the same link. See [Store Submissions](#store-submissions) for signing and test tracks.
 
 This app's `.github/workflows/ci.yaml` runs lint and tests on pushes to `main` and pull requests targeting `main`.
 
