@@ -1,8 +1,8 @@
 {
   "name": "hello-pear-react-native",
   "productName": "HelloPear",
-  "version": "0.0.0-rc.0",
-  "upgrade": "pear://<YOUR_KEY_HERE>",
+  "version": "1.0.1",
+  "upgrade": "pear://m9eqqjphr1zskzzch36di7f5aci4bfmeat5ahuex1jait4w5mj3o",
   "main": "index.ts",
   "scripts": {
     "inline-worker": "inline-worker-module hello-pear-worker",

@@ -23,7 +23,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.hello-pear-react-native"
+      "bundleIdentifier": "to.holepunch.bundlepersistshowcase"
     },
     "android": {
       "adaptiveIcon": {
@@ -31,7 +31,7 @@
         "backgroundColor": "#ffffff"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.hellopearreactnative"
+      "package": "to.holepunch.bundlepersistshowcase"
     },
     "web": {
       "favicon": "./assets/favicon.png"
