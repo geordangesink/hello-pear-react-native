@@ -61,8 +61,8 @@ the rules for keeping them ordered are in [README](../README.md#version-manageme
   native side is current before debugging JavaScript.
 - The manual `build.yaml` calls `hello-pear-ci-build` for the OTA archive at the
   selected commit. Enable `native` to build unsigned iOS and Android releases.
-  Set `PEAR_REACT_NATIVE_UPGRADE_KEY` in the app repository to supply a default
-  public link. `sign` builds signed distribution artifacts. `publish` submits
+  The `upgrade-key` input overrides the link in `package.json`.
+  `sign` builds signed distribution artifacts. `publish` submits
   signed builds to TestFlight and Play internal testing, optionally reusing
   `build_run_id`. The app's `release` environment supplies credentials for
   these jobs. Neither option stages a Pear update or releases to production.

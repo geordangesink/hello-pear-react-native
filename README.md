@@ -403,7 +403,7 @@ Store review can take days, and a payload staged during that window must not req
 
 Open **Actions → Build → Run workflow** in this repository. [`hello-pear-ci-build`](https://github.com/geordangesink/hello-pear-ci-build) builds the selected commit. Download the artifacts from the same run.
 
-Set `upgrade-key` to the public link from `pear touch`. If left blank, the builder uses this repository’s `PEAR_REACT_NATIVE_UPGRADE_KEY` Actions variable, then the upgrade link in `package.json`.
+Set `upgrade-key` to the public link from `pear touch`. Leave it blank to use `upgrade` or `upgrade.dev` from `package.json`.
 
 Each fresh build uploads the OTA deployment archive in `mobile-stage` and the source commit, version and update link in `mobile-source-metadata`. Enable `native` to also build an unsigned iOS device archive and Android arm64 APK and AAB with the same link. See [Store Submissions](#store-submissions) for signing and test tracks.
 
