@@ -405,7 +405,7 @@ Open **Actions → Build → Run workflow** in this repository. [`hello-pear-ci-
 
 Set `upgrade-key` to the public link from `pear touch`. Leave it blank to use `upgrade` or `upgrade.dev` from `package.json`.
 
-Each fresh build uploads the OTA deployment archive in `mobile-stage` and the source commit, version and update link in `mobile-source-metadata`. Enable `native` to also build an unsigned iOS device archive and Android arm64 APK and AAB with the same link. See [Store Submissions](#store-submissions) for signing and test tracks.
+Each fresh build uploads the OTA deployment archive in `<repository-name>-stage` and the source commit, version and update link in `<repository-name>-source-metadata`. Enable `native` to also build an unsigned iOS device archive and Android arm64 APK and AAB with the same link. See [Store Submissions](#store-submissions) for signing and test tracks.
 
 This app's `.github/workflows/ci.yaml` runs lint and tests on pushes to `main` and pull requests targeting `main`.
 
